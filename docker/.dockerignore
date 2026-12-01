@@ -1,3 +1,4 @@
 *
 !warm_mypy_cache.sh
 !install.sh
+!patch_multi_reporter.py
