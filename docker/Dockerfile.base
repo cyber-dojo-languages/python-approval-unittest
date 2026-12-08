@@ -3,12 +3,6 @@ LABEL maintainer=jon@jaggersoft.com
 
 RUN pip3 install --upgrade approvaltests
 
-# approvaltests' MultiReporter.report returns None, so every failing verify()
-# raises ReporterNotWorkingException. The script stops the build once a
-# release fixes that, at which point it and these two lines are deleted.
-COPY patch_multi_reporter.py .
-RUN python3 patch_multi_reporter.py && rm patch_multi_reporter.py
-
 # A kata's test-run reads a mypy cache warmed here instead of reanalysing
 # typeshed's standard-library stubs in every fresh container. cyber-dojo.sh
 # names this cache through MYPY_CACHE_DIR; mypy's own default sits in the
